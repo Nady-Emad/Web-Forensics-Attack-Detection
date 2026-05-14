@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5 mb-3">Upload Logs</h2>
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label">Source Type</label>
+          <select name="source_type" class="form-select" required>
+            <option value="apache">Apache</option>
+            <option value="nginx">Nginx</option>
+            <option value="modsecurity">ModSecurity</option>
+            <option value="ossec">OSSEC</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Log File</label>
+          <input type="file" name="log_file" class="form-control" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Upload and Parse</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5 mb-3">Pipeline Controls</h2>
+      <div class="d-grid gap-2">
+        <form method="post" action="{{ url_for('ingest_run_detection') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-warning w-100">Run Detection Modules</button>
+        </form>
+        <form method="post" action="{{ url_for('ingest_run_correlation') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-info w-100">Run Correlation Engine</button>
+        </form>
+        <form method="post" action="{{ url_for('ingest_use_samples') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-success w-100">Process Bundled Sample Logs</button>
+        </form>
+      </div>
+      <hr>
+      <p class="mb-1">Current state:</p>
+      <ul class="text-secondary">
+        <li>Total events: {{ state.events|length }}</li>
+        <li>Total detections: {{ state.detections|length }}</li>
+        <li>Total incidents: {{ state.incidents|length }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

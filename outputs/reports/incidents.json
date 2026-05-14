@@ -1,0 +1,290 @@
+[
+  {
+    "incident_id": "a7fbb67e-e132-4580-affb-7d26b945f2be",
+    "first_seen": "2026-05-13T09:11:01.123456+00:00",
+    "last_seen": "2026-05-13T09:11:05+00:00",
+    "source_ips": [
+      "203.0.113.10"
+    ],
+    "attack_type": "sql_injection",
+    "affected_paths": [
+      "/search.php"
+    ],
+    "evidence": [
+      "SQLi signature matched: UNION SELECT",
+      "SQLi signature matched: UNION SELECT",
+      "SQLi signature matched: UNION SELECT"
+    ],
+    "involved_log_sources": [
+      "apache",
+      "modsecurity",
+      "ossec"
+    ],
+    "risk_score": 100,
+    "severity": "critical",
+    "recommendations": "Block the source IP, review vulnerable input handling, and inspect affected database queries.",
+    "event_count": 3
+  },
+  {
+    "incident_id": "92ff502b-3e1c-4119-b332-a071bd5baf0d",
+    "first_seen": "2026-05-13T08:22:42.512258+00:00",
+    "last_seen": "2026-05-13T08:22:42.512258+00:00",
+    "source_ips": [
+      "198.18.0.5"
+    ],
+    "attack_type": "ddos_abuse",
+    "affected_paths": [
+      "/api/search"
+    ],
+    "evidence": [
+      "Detected 34 repeated requests to /api/search from 198.18.0.5.",
+      "Detected 34 requests in one minute from 198.18.0.5."
+    ],
+    "involved_log_sources": [
+      "nginx"
+    ],
+    "risk_score": 99,
+    "severity": "critical",
+    "recommendations": "Apply rate limits, CDN/WAF protections, and temporary blocks for the source subnet.",
+    "event_count": 2
+  },
+  {
+    "incident_id": "b4bebd3b-3337-41f8-baff-e385a7982f73",
+    "first_seen": "2026-05-13T08:22:42.510215+00:00",
+    "last_seen": "2026-05-13T08:22:42.510308+00:00",
+    "source_ips": [
+      "203.0.113.10"
+    ],
+    "attack_type": "sql_injection",
+    "affected_paths": [
+      "/product.php",
+      "/search.php"
+    ],
+    "evidence": [
+      "SQLi signature matched: UNION SELECT",
+      "SQLi signature matched: OR 1=1"
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 95,
+    "severity": "critical",
+    "recommendations": "Block the source IP, review vulnerable input handling, and inspect affected database queries.",
+    "event_count": 2
+  },
+  {
+    "incident_id": "ba5ac0ba-0fd5-453a-ac2e-aa751cef4fdc",
+    "first_seen": "2026-05-13T08:22:42.510574+00:00",
+    "last_seen": "2026-05-13T08:22:42.510574+00:00",
+    "source_ips": [
+      "198.51.100.88"
+    ],
+    "attack_type": "brute_force",
+    "affected_paths": [
+      "/login"
+    ],
+    "evidence": [
+      "Detected 5 failed login attempts from 198.51.100.88 within 10 minutes."
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 90,
+    "severity": "high",
+    "recommendations": "Rate-limit authentication endpoints, enable MFA, and review compromised accounts.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "b8e32ea9-f5ef-4ef0-89e7-610c6e5dcdac",
+    "first_seen": "2026-05-13T08:22:42.510383+00:00",
+    "last_seen": "2026-05-13T08:22:42.510383+00:00",
+    "source_ips": [
+      "198.51.100.45"
+    ],
+    "attack_type": "xss",
+    "affected_paths": [
+      "/comment"
+    ],
+    "evidence": [
+      "XSS signature matched: <script"
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 88,
+    "severity": "high",
+    "recommendations": "Sanitize user-supplied input, add output encoding, and inspect application templates.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "c32d0e87-ef9b-4b9a-8b5c-96882da9c7c8",
+    "first_seen": "2026-05-13T08:22:42.514988+00:00",
+    "last_seen": "2026-05-13T08:22:42.514988+00:00",
+    "source_ips": [
+      "198.18.0.6"
+    ],
+    "attack_type": "xss",
+    "affected_paths": [
+      "/"
+    ],
+    "evidence": [
+      "XSS signature matched: javascript:"
+    ],
+    "involved_log_sources": [
+      "nginx"
+    ],
+    "risk_score": 88,
+    "severity": "high",
+    "recommendations": "Sanitize user-supplied input, add output encoding, and inspect application templates.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "eb6bb66b-dd80-4ddb-ac59-ba46c9aee86f",
+    "first_seen": "2026-05-13T09:12:01+00:00",
+    "last_seen": "2026-05-13T09:12:01+00:00",
+    "source_ips": [
+      "198.51.100.45"
+    ],
+    "attack_type": "xss",
+    "affected_paths": [
+      "/comment"
+    ],
+    "evidence": [
+      "XSS signature matched: <script"
+    ],
+    "involved_log_sources": [
+      "modsecurity"
+    ],
+    "risk_score": 88,
+    "severity": "high",
+    "recommendations": "Sanitize user-supplied input, add output encoding, and inspect application templates.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "e591673f-8425-4985-946b-45ee26846887",
+    "first_seen": "2026-05-13T08:22:42.510486+00:00",
+    "last_seen": "2026-05-13T08:22:42.510486+00:00",
+    "source_ips": [
+      "198.51.100.45"
+    ],
+    "attack_type": "directory_traversal",
+    "affected_paths": [
+      "/download"
+    ],
+    "evidence": [
+      "Traversal signature matched: ../"
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 86,
+    "severity": "high",
+    "recommendations": "Review file path handling, restrict filesystem access, and confirm no sensitive files were exposed.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "cd599ea7-abd3-4498-863b-0fedff8be86d",
+    "first_seen": "2026-05-13T08:22:42.515078+00:00",
+    "last_seen": "2026-05-13T08:22:42.515078+00:00",
+    "source_ips": [
+      "198.18.0.7"
+    ],
+    "attack_type": "directory_traversal",
+    "affected_paths": [
+      "/download"
+    ],
+    "evidence": [
+      "Traversal signature matched: ../"
+    ],
+    "involved_log_sources": [
+      "nginx"
+    ],
+    "risk_score": 86,
+    "severity": "high",
+    "recommendations": "Review file path handling, restrict filesystem access, and confirm no sensitive files were exposed.",
+    "event_count": 1
+  },
+  {
+    "incident_id": "dd58cd78-9601-4697-8748-46c83d32891e",
+    "first_seen": "2026-05-13T08:22:42.510908+00:00",
+    "last_seen": "2026-05-13T08:22:42.511249+00:00",
+    "source_ips": [
+      "192.0.2.77"
+    ],
+    "attack_type": "recon_scanner",
+    "affected_paths": [
+      "/admin",
+      "/backup.zip",
+      "/env",
+      "/phpmyadmin",
+      "/server-status"
+    ],
+    "evidence": [
+      "Known scanner user-agent detected.",
+      "Single IP triggered repeated 404s across many paths.",
+      "Known scanner user-agent detected.",
+      "Single IP triggered repeated 404s across many paths.",
+      "Known scanner user-agent detected.",
+      "Single IP triggered repeated 404s across many paths.",
+      "Known scanner user-agent detected.",
+      "Single IP triggered repeated 404s across many paths.",
+      "Known scanner user-agent detected.",
+      "Single IP triggered repeated 404s across many paths."
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 75,
+    "severity": "medium",
+    "recommendations": "Block scanning IPs, harden exposed routes, and reduce information disclosure.",
+    "event_count": 10
+  },
+  {
+    "incident_id": "7a73a0eb-004a-47d9-a958-e5ff57050db7",
+    "first_seen": "2026-05-13T08:22:42.510215+00:00",
+    "last_seen": "2026-05-13T08:22:42.510308+00:00",
+    "source_ips": [
+      "203.0.113.10"
+    ],
+    "attack_type": "recon_scanner",
+    "affected_paths": [
+      "/product.php",
+      "/search.php"
+    ],
+    "evidence": [
+      "Known scanner user-agent detected.",
+      "Known scanner user-agent detected."
+    ],
+    "involved_log_sources": [
+      "apache"
+    ],
+    "risk_score": 70,
+    "severity": "medium",
+    "recommendations": "Block scanning IPs, harden exposed routes, and reduce information disclosure.",
+    "event_count": 2
+  },
+  {
+    "incident_id": "a0d59c1b-4f4b-49db-a797-ccaee4c63a49",
+    "first_seen": "2026-05-13T09:11:02+00:00",
+    "last_seen": "2026-05-13T09:11:05+00:00",
+    "source_ips": [
+      "203.0.113.10"
+    ],
+    "attack_type": "recon_scanner",
+    "affected_paths": [
+      "/search.php"
+    ],
+    "evidence": [
+      "Known scanner user-agent detected.",
+      "Known scanner user-agent detected."
+    ],
+    "involved_log_sources": [
+      "modsecurity",
+      "ossec"
+    ],
+    "risk_score": 70,
+    "severity": "medium",
+    "recommendations": "Block scanning IPs, harden exposed routes, and reduce information disclosure.",
+    "event_count": 2
+  }
+]

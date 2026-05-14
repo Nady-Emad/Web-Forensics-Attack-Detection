@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel-card mb-4">
+  <h2 class="h5 mb-3">IP Forensics Search</h2>
+  <form method="get" class="row g-3">
+    <div class="col-md-10">
+      <input list="known-ips" type="text" name="ip" class="form-control" placeholder="Enter source IP" value="{{ target_ip }}">
+      <datalist id="known-ips">
+        {% for ip in known_ips %}
+        <option value="{{ ip }}"></option>
+        {% endfor %}
+      </datalist>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Search</button>
+    </div>
+  </form>
+</div>
+
+{% if target_ip %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="panel-card">
+      <h2 class="h5">IP Summary</h2>
+      <p><strong>Target IP:</strong> {{ target_ip }}</p>
+      <p><strong>Total events:</strong> {{ ip_events|length }}</p>
+      <p><strong>Total detections:</strong> {{ ip_detections|length }}</p>
+      <p><strong>Geo:</strong> External enrichment not enabled</p>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel-card">
+      <h2 class="h5">Affected URLs</h2>
+      <table class="table table-dark table-hover">
+        <thead><tr><th>Path</th><th>Requests</th></tr></thead>
+        <tbody>
+          {% for path, count in request_counts.items() %}
+          <tr><td>{{ path }}</td><td>{{ count }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No URL activity found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="panel-card">
+      <h2 class="h5">Detection Timeline</h2>
+      <table class="table table-dark table-hover">
+        <thead><tr><th>Timestamp</th><th>Attack</th><th>Severity</th><th>Evidence</th></tr></thead>
+        <tbody>
+          {% for item in ip_detections %}
+          <tr>
+            <td>{{ item.timestamp }}</td>
+            <td>{{ item.attack_type }}</td>
+            <td><span class="badge severity-{{ item.severity }}">{{ item.severity }}</span></td>
+            <td>{{ item.evidence }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4">No detections for this IP.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

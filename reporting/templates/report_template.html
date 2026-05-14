@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Forensic Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+    h1, h2, h3 { color: #0f172a; }
+    .muted { color: #64748b; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; }
+    .critical { color: #991b1b; font-weight: bold; }
+    .high { color: #b45309; font-weight: bold; }
+    .medium { color: #1d4ed8; font-weight: bold; }
+    .low { color: #166534; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Web Server Log Forensics Report</h1>
+  <p class="muted">Generated at {{ generated_at }}</p>
+
+  <div class="card">
+    <h2>Executive Summary</h2>
+    <p>Total events analyzed: {{ summary.total_events }}</p>
+    <p>Suspicious events detected: {{ summary.total_suspicious_events }}</p>
+    <p>Total incidents correlated: {{ summary.total_incidents }}</p>
+    <p>Time range analyzed: {{ time_range.start }} to {{ time_range.end }}</p>
+  </div>
+
+  <div class="card">
+    <h2>Malicious IPs</h2>
+    <table>
+      <thead><tr><th>IP</th><th>Detections</th></tr></thead>
+      <tbody>
+      {% for ip, count in summary.top_ips %}
+        <tr><td>{{ ip }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Incident Breakdown</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Incident ID</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Risk Score</th>
+          <th>First Seen</th>
+          <th>Last Seen</th>
+          <th>Sources</th>
+          <th>Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for incident in incidents %}
+        <tr>
+          <td>{{ incident.incident_id }}</td>
+          <td>{{ incident.attack_type }}</td>
+          <td class="{{ incident.severity }}">{{ incident.severity }}</td>
+          <td>{{ incident.risk_score }}</td>
+          <td>{{ incident.first_seen }}</td>
+          <td>{{ incident.last_seen }}</td>
+          <td>{{ incident.involved_log_sources | join(", ") }}</td>
+          <td>{{ incident.recommendations }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Evidence Samples</h2>
+    {% for incident in incidents %}
+      <h3>{{ incident.attack_type }} | {{ incident.incident_id }}</h3>
+      <ul>
+      {% for item in incident.evidence %}
+        <li>{{ item }}</li>
+      {% endfor %}
+      </ul>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Appendix</h2>
+    <p>Affected assets: {{ summary.affected_assets | join(", ") }}</p>
+    <p>Attack types observed:
+      {% for attack_type, count in summary.attack_types %}
+        {{ attack_type }} ({{ count }}){% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+  </div>
+</body>
+</html>

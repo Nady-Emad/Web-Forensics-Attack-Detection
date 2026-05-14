@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel-card mb-4">
+  <h2 class="h5 mb-3">Filters</h2>
+  <form method="get" class="row g-3">
+    <div class="col-md-3">
+      <input type="text" name="attack_type" class="form-control" placeholder="Attack type" value="{{ request.args.get('attack_type', '') }}">
+    </div>
+    <div class="col-md-2">
+      <select name="severity" class="form-select">
+        <option value="">Severity</option>
+        <option value="critical">critical</option>
+        <option value="high">high</option>
+        <option value="medium">medium</option>
+        <option value="low">low</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input list="known-ips" type="text" name="src_ip" class="form-control" placeholder="Source IP" value="{{ request.args.get('src_ip', '') }}">
+      <datalist id="known-ips">
+        {% for ip in unique_ips %}
+        <option value="{{ ip }}"></option>
+        {% endfor %}
+      </datalist>
+    </div>
+    <div class="col-md-2">
+      <input type="date" name="date" class="form-control" value="{{ request.args.get('date', '') }}">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Apply</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel-card">
+  <h2 class="h5 mb-3">Detection Results</h2>
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>IP</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Source</th>
+          <th>Path</th>
+          <th>Status</th>
+          <th>Matched Rule</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in detections %}
+        <tr>
+          <td>{{ item.timestamp }}</td>
+          <td>{{ item.src_ip }}</td>
+          <td>{{ item.attack_type }}</td>
+          <td><span class="badge severity-{{ item.severity }}">{{ item.severity }}</span></td>
+          <td>{{ item.source_type }}</td>
+          <td>{{ item.path }}</td>
+          <td>{{ item.status_code }}</td>
+          <td>{{ item.matched_pattern }}</td>
+          <td>{{ item.evidence }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9">No detections available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

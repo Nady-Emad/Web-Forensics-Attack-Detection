@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="metric-card">
+      <div class="metric-label">Logs Ingested</div>
+      <div class="metric-value">{{ metrics.total_logs_ingested }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="metric-card">
+      <div class="metric-label">Suspicious Events</div>
+      <div class="metric-value">{{ metrics.total_suspicious_events }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="metric-card">
+      <div class="metric-label">Incidents</div>
+      <div class="metric-value">{{ metrics.total_incidents }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="metric-card">
+      <div class="metric-label">Tracked Sources</div>
+      <div class="metric-value">{{ metrics.source_distribution|length }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5">Attack Types Distribution</h2>
+      <canvas id="attackChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5">Incident Severity Distribution</h2>
+      <canvas id="severityChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5">Top Malicious IPs</h2>
+      <table class="table table-dark table-hover align-middle">
+        <thead><tr><th>IP</th><th>Events</th></tr></thead>
+        <tbody>
+          {% for ip, count in metrics.top_malicious_ips %}
+          <tr><td>{{ ip }}</td><td>{{ count }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No detections yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="panel-card">
+      <h2 class="h5">Recent Alerts Timeline</h2>
+      <canvas id="timelineChart"></canvas>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="panel-card">
+      <h2 class="h5">High Risk Requests</h2>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>IP</th>
+              <th>Attack</th>
+              <th>Severity</th>
+              <th>Path</th>
+              <th>Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in metrics.high_risk_requests %}
+            <tr>
+              <td>{{ item.timestamp }}</td>
+              <td>{{ item.src_ip }}</td>
+              <td>{{ item.attack_type }}</td>
+              <td><span class="badge severity-{{ item.severity }}">{{ item.severity }}</span></td>
+              <td>{{ item.path }}</td>
+              <td>{{ item.evidence }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">Run detection to populate this table.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const attackData = {{ metrics.attack_distribution|tojson }};
+const severityData = {{ metrics.severity_distribution|tojson }};
+const timelineData = {{ metrics.timeline|tojson }};
+
+new Chart(document.getElementById('attackChart'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(attackData),
+    datasets: [{ label: 'Detections', data: Object.values(attackData) }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('severityChart'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(severityData),
+    datasets: [{ data: Object.values(severityData) }]
+  },
+  options: { responsive: true }
+});
+
+new Chart(document.getElementById('timelineChart'), {
+  type: 'line',
+  data: {
+    labels: Object.keys(timelineData),
+    datasets: [{ label: 'Alerts', data: Object.values(timelineData), tension: 0.25 }]
+  },
+  options: { responsive: true }
+});
+</script>
+{% endblock %}

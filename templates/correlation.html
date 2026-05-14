@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel-card">
+  <h2 class="h5 mb-3">Correlated Incidents</h2>
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Incident ID</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Risk Score</th>
+          <th>First Seen</th>
+          <th>Last Seen</th>
+          <th>IPs</th>
+          <th>Paths</th>
+          <th>Sources</th>
+          <th>Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in incidents %}
+        <tr>
+          <td class="small">{{ item.incident_id }}</td>
+          <td>{{ item.attack_type }}</td>
+          <td><span class="badge severity-{{ item.severity }}">{{ item.severity }}</span></td>
+          <td>{{ item.risk_score }}</td>
+          <td>{{ item.first_seen }}</td>
+          <td>{{ item.last_seen }}</td>
+          <td>{{ item.source_ips|join(', ') }}</td>
+          <td>{{ item.affected_paths|join(', ') }}</td>
+          <td>{{ item.involved_log_sources|join(', ') }}</td>
+          <td>{{ item.recommendations }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10">No incidents generated yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Forensic Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+    h1, h2, h3 { color: #0f172a; }
+    .muted { color: #64748b; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #e2e8f0; }
+    .critical { color: #991b1b; font-weight: bold; }
+    .high { color: #b45309; font-weight: bold; }
+    .medium { color: #1d4ed8; font-weight: bold; }
+    .low { color: #166534; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Web Server Log Forensics Report</h1>
+  <p class="muted">Generated at 2026-05-13T08:22:42.565882</p>
+
+  <div class="card">
+    <h2>Executive Summary</h2>
+    <p>Total events analyzed: 57</p>
+    <p>Suspicious events detected: 27</p>
+    <p>Total incidents correlated: 12</p>
+    <p>Time range analyzed: 2026-05-13T08:22:42.510042+00:00 to 2026-05-13T09:16:05+00:00</p>
+  </div>
+
+  <div class="card">
+    <h2>Malicious IPs</h2>
+    <table>
+      <thead><tr><th>IP</th><th>Detections</th></tr></thead>
+      <tbody>
+      
+        <tr><td>192.0.2.77</td><td>10</td></tr>
+      
+        <tr><td>203.0.113.10</td><td>9</td></tr>
+      
+        <tr><td>198.51.100.45</td><td>3</td></tr>
+      
+        <tr><td>198.18.0.5</td><td>2</td></tr>
+      
+        <tr><td>198.51.100.88</td><td>1</td></tr>
+      
+        <tr><td>198.18.0.6</td><td>1</td></tr>
+      
+        <tr><td>198.18.0.7</td><td>1</td></tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Incident Breakdown</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Incident ID</th>
+          <th>Attack Type</th>
+          <th>Severity</th>
+          <th>Risk Score</th>
+          <th>First Seen</th>
+          <th>Last Seen</th>
+          <th>Sources</th>
+          <th>Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td>a7fbb67e-e132-4580-affb-7d26b945f2be</td>
+          <td>sql_injection</td>
+          <td class="critical">critical</td>
+          <td>100</td>
+          <td>2026-05-13T09:11:01.123456+00:00</td>
+          <td>2026-05-13T09:11:05+00:00</td>
+          <td>apache, modsecurity, ossec</td>
+          <td>Block the source IP, review vulnerable input handling, and inspect affected database queries.</td>
+        </tr>
+      
+        <tr>
+          <td>92ff502b-3e1c-4119-b332-a071bd5baf0d</td>
+          <td>ddos_abuse</td>
+          <td class="critical">critical</td>
+          <td>99</td>
+          <td>2026-05-13T08:22:42.512258+00:00</td>
+          <td>2026-05-13T08:22:42.512258+00:00</td>
+          <td>nginx</td>
+          <td>Apply rate limits, CDN/WAF protections, and temporary blocks for the source subnet.</td>
+        </tr>
+      
+        <tr>
+          <td>b4bebd3b-3337-41f8-baff-e385a7982f73</td>
+          <td>sql_injection</td>
+          <td class="critical">critical</td>
+          <td>95</td>
+          <td>2026-05-13T08:22:42.510215+00:00</td>
+          <td>2026-05-13T08:22:42.510308+00:00</td>
+          <td>apache</td>
+          <td>Block the source IP, review vulnerable input handling, and inspect affected database queries.</td>
+        </tr>
+      
+        <tr>
+          <td>ba5ac0ba-0fd5-453a-ac2e-aa751cef4fdc</td>
+          <td>brute_force</td>
+          <td class="high">high</td>
+          <td>90</td>
+          <td>2026-05-13T08:22:42.510574+00:00</td>
+          <td>2026-05-13T08:22:42.510574+00:00</td>
+          <td>apache</td>
+          <td>Rate-limit authentication endpoints, enable MFA, and review compromised accounts.</td>
+        </tr>
+      
+        <tr>
+          <td>b8e32ea9-f5ef-4ef0-89e7-610c6e5dcdac</td>
+          <td>xss</td>
+          <td class="high">high</td>
+          <td>88</td>
+          <td>2026-05-13T08:22:42.510383+00:00</td>
+          <td>2026-05-13T08:22:42.510383+00:00</td>
+          <td>apache</td>
+          <td>Sanitize user-supplied input, add output encoding, and inspect application templates.</td>
+        </tr>
+      
+        <tr>
+          <td>c32d0e87-ef9b-4b9a-8b5c-96882da9c7c8</td>
+          <td>xss</td>
+          <td class="high">high</td>
+          <td>88</td>
+          <td>2026-05-13T08:22:42.514988+00:00</td>
+          <td>2026-05-13T08:22:42.514988+00:00</td>
+          <td>nginx</td>
+          <td>Sanitize user-supplied input, add output encoding, and inspect application templates.</td>
+        </tr>
+      
+        <tr>
+          <td>eb6bb66b-dd80-4ddb-ac59-ba46c9aee86f</td>
+          <td>xss</td>
+          <td class="high">high</td>
+          <td>88</td>
+          <td>2026-05-13T09:12:01+00:00</td>
+          <td>2026-05-13T09:12:01+00:00</td>
+          <td>modsecurity</td>
+          <td>Sanitize user-supplied input, add output encoding, and inspect application templates.</td>
+        </tr>
+      
+        <tr>
+          <td>e591673f-8425-4985-946b-45ee26846887</td>
+          <td>directory_traversal</td>
+          <td class="high">high</td>
+          <td>86</td>
+          <td>2026-05-13T08:22:42.510486+00:00</td>
+          <td>2026-05-13T08:22:42.510486+00:00</td>
+          <td>apache</td>
+          <td>Review file path handling, restrict filesystem access, and confirm no sensitive files were exposed.</td>
+        </tr>
+      
+        <tr>
+          <td>cd599ea7-abd3-4498-863b-0fedff8be86d</td>
+          <td>directory_traversal</td>
+          <td class="high">high</td>
+          <td>86</td>
+          <td>2026-05-13T08:22:42.515078+00:00</td>
+          <td>2026-05-13T08:22:42.515078+00:00</td>
+          <td>nginx</td>
+          <td>Review file path handling, restrict filesystem access, and confirm no sensitive files were exposed.</td>
+        </tr>
+      
+        <tr>
+          <td>dd58cd78-9601-4697-8748-46c83d32891e</td>
+          <td>recon_scanner</td>
+          <td class="medium">medium</td>
+          <td>75</td>
+          <td>2026-05-13T08:22:42.510908+00:00</td>
+          <td>2026-05-13T08:22:42.511249+00:00</td>
+          <td>apache</td>
+          <td>Block scanning IPs, harden exposed routes, and reduce information disclosure.</td>
+        </tr>
+      
+        <tr>
+          <td>7a73a0eb-004a-47d9-a958-e5ff57050db7</td>
+          <td>recon_scanner</td>
+          <td class="medium">medium</td>
+          <td>70</td>
+          <td>2026-05-13T08:22:42.510215+00:00</td>
+          <td>2026-05-13T08:22:42.510308+00:00</td>
+          <td>apache</td>
+          <td>Block scanning IPs, harden exposed routes, and reduce information disclosure.</td>
+        </tr>
+      
+        <tr>
+          <td>a0d59c1b-4f4b-49db-a797-ccaee4c63a49</td>
+          <td>recon_scanner</td>
+          <td class="medium">medium</td>
+          <td>70</td>
+          <td>2026-05-13T09:11:02+00:00</td>
+          <td>2026-05-13T09:11:05+00:00</td>
+          <td>modsecurity, ossec</td>
+          <td>Block scanning IPs, harden exposed routes, and reduce information disclosure.</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Evidence Samples</h2>
+    
+      <h3>sql_injection | a7fbb67e-e132-4580-affb-7d26b945f2be</h3>
+      <ul>
+      
+        <li>SQLi signature matched: UNION SELECT</li>
+      
+        <li>SQLi signature matched: UNION SELECT</li>
+      
+        <li>SQLi signature matched: UNION SELECT</li>
+      
+      </ul>
+    
+      <h3>ddos_abuse | 92ff502b-3e1c-4119-b332-a071bd5baf0d</h3>
+      <ul>
+      
+        <li>Detected 34 repeated requests to /api/search from 198.18.0.5.</li>
+      
+        <li>Detected 34 requests in one minute from 198.18.0.5.</li>
+      
+      </ul>
+    
+      <h3>sql_injection | b4bebd3b-3337-41f8-baff-e385a7982f73</h3>
+      <ul>
+      
+        <li>SQLi signature matched: UNION SELECT</li>
+      
+        <li>SQLi signature matched: OR 1=1</li>
+      
+      </ul>
+    
+      <h3>brute_force | ba5ac0ba-0fd5-453a-ac2e-aa751cef4fdc</h3>
+      <ul>
+      
+        <li>Detected 5 failed login attempts from 198.51.100.88 within 10 minutes.</li>
+      
+      </ul>
+    
+      <h3>xss | b8e32ea9-f5ef-4ef0-89e7-610c6e5dcdac</h3>
+      <ul>
+      
+        <li>XSS signature matched: <script</li>
+      
+      </ul>
+    
+      <h3>xss | c32d0e87-ef9b-4b9a-8b5c-96882da9c7c8</h3>
+      <ul>
+      
+        <li>XSS signature matched: javascript:</li>
+      
+      </ul>
+    
+      <h3>xss | eb6bb66b-dd80-4ddb-ac59-ba46c9aee86f</h3>
+      <ul>
+      
+        <li>XSS signature matched: <script</li>
+      
+      </ul>
+    
+      <h3>directory_traversal | e591673f-8425-4985-946b-45ee26846887</h3>
+      <ul>
+      
+        <li>Traversal signature matched: ../</li>
+      
+      </ul>
+    
+      <h3>directory_traversal | cd599ea7-abd3-4498-863b-0fedff8be86d</h3>
+      <ul>
+      
+        <li>Traversal signature matched: ../</li>
+      
+      </ul>
+    
+      <h3>recon_scanner | dd58cd78-9601-4697-8748-46c83d32891e</h3>
+      <ul>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Single IP triggered repeated 404s across many paths.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Single IP triggered repeated 404s across many paths.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Single IP triggered repeated 404s across many paths.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Single IP triggered repeated 404s across many paths.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Single IP triggered repeated 404s across many paths.</li>
+      
+      </ul>
+    
+      <h3>recon_scanner | 7a73a0eb-004a-47d9-a958-e5ff57050db7</h3>
+      <ul>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+      </ul>
+    
+      <h3>recon_scanner | a0d59c1b-4f4b-49db-a797-ccaee4c63a49</h3>
+      <ul>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+        <li>Known scanner user-agent detected.</li>
+      
+      </ul>
+    
+  </div>
+
+  <div class="card">
+    <h2>Appendix</h2>
+    <p>Affected assets: web01</p>
+    <p>Attack types observed:
+      
+        recon_scanner (14), 
+      
+        sql_injection (5), 
+      
+        xss (3), 
+      
+        ddos_abuse (2), 
+      
+        directory_traversal (2), 
+      
+        brute_force (1)
+      
+    </p>
+  </div>
+</body>
+</html>

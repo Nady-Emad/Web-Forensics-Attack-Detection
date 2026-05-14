@@ -1,0 +1,9 @@
+filebeat.inputs:
+  - type: filestream
+    id: apache-access
+    enabled: true
+    paths:
+      - /logs/apache/*.log
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]

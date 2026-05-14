@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="panel-card">
+      <h2 class="h5 mb-3">Generate Reports</h2>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-primary w-100 mb-2">Generate HTML / PDF / JSON / CSV</button>
+      </form>
+      <form method="post" action="{{ url_for('run_goaccess') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-secondary w-100 mb-2">Run GoAccess</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="panel-card">
+      <h2 class="h5 mb-3">Available Report Files</h2>
+      <ul class="list-group list-group-flush">
+        {% for report in reports %}
+        <li class="list-group-item bg-transparent d-flex justify-content-between text-light">
+          <span>{{ report }}</span>
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('download_report', filename=report) }}">Download</a>
+        </li>
+        {% else %}
+        <li class="list-group-item bg-transparent text-light">No reports generated yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
